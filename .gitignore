@@ -1,0 +1,59 @@
+# Configuration & Secrets
+config.php
+config.local.php
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Dependencies & Build Artifacts
+/vendor/
+/node_modules/
+/.dist/
+/.wrangler/
+
+# Runtime Storage, Logs, Sessions & Cache
+/storage/cache/*
+!/storage/cache/index.html
+/storage/logs/*
+!/storage/logs/index.php
+/storage/session/*
+!/storage/session/index.html
+/storage/app/tmp/*
+!/storage/app/tmp/index.html
+/storage/plugins/*
+
+# User Uploads & Generated Media
+/public/content/*
+!/public/content/index.php
+!/public/content/.htaccess
+
+# Database Dumps, Backups & Logs
+*.sql
+*.sql.gz
+*.db
+*.sqlite
+*.bak
+*.log
+*.zip
+*.tar.gz
+error_log
+php_errorlog
+
+# Hosting / Server Artifacts
+/cgi-bin/
+
+# IDE, OS & Design Files
+.vscode/
+.idea/
+*.code-workspace
+*.psd
+._*
+.DS_Store
+Thumbs.db
+desktop.ini

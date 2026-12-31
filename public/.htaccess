@@ -1,0 +1,27 @@
+<IfModule mod_rewrite.c>
+	<IfModule mod_negotiation.c>
+		Options -MultiViews
+	</IfModule>	
+
+	RewriteEngine On
+
+	# --- CATCH CORS PREFLIGHT BEFORE PHP ROUTING ---
+	<IfModule mod_headers.c>
+		Header always set Access-Control-Allow-Origin "https://photo-indexer.blogspot.com"
+		Header always set Access-Control-Allow-Methods "POST, GET, OPTIONS, PUT, DELETE"
+		Header always set Access-Control-Allow-Headers "Content-Type, Authorization, Accept, X-Requested-With"
+	</IfModule>
+
+	# If the request is an OPTIONS preflight, reply with 200 OK and stop processing
+	RewriteCond %{REQUEST_METHOD} OPTIONS
+	RewriteRule .* - [R=200,L]
+	# -----------------------------------------------
+
+	RewriteCond %{HTTP:Authorization} ^(.*)
+	RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteRule ^(.*)$ index.php [QSA,NC,L]
+
+</IfModule>

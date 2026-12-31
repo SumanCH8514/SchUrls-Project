@@ -1,0 +1,46 @@
+User-agent: *
+Allow: /
+Allow: /static/
+Allow: /content/
+
+Disallow: /admin/
+Disallow: /user/
+Disallow: /api/
+Disallow: /qr/
+Disallow: /preview/
+Disallow: /*/stats
+Disallow: /*/stats/
+Disallow: /cdn-cgi/
+Disallow: /sitemap/links.xml
+Disallow: /sitemap/biopages.xml
+Disallow: /*?*
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /user/
+Disallow: /api/
+Disallow: /*/stats
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /user/
+Disallow: /api/
+Disallow: /*/stats
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /user/
+Disallow: /api/
+Disallow: /*/stats
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /user/
+Disallow: /api/
+Disallow: /*/stats
+
+Sitemap: https://url.sumanonline.com/sitemap/site.xml
